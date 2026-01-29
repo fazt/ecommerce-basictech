@@ -10,12 +10,14 @@ import {
   Settings,
   ChevronLeft,
   Store,
+  ShoppingCart,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 const navigation = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { name: "Pedidos", href: "/admin/orders", icon: ShoppingCart },
   { name: "Productos", href: "/admin/products", icon: Package },
   { name: "Pagos", href: "/admin/payments", icon: CreditCard },
   { name: "Usuarios", href: "/admin/users", icon: Users },

@@ -3,7 +3,7 @@ import type {
   Product as PrismaProduct,
   Category as PrismaCategory,
   Brand as PrismaBrand,
-} from "@prisma/client"
+} from "@/generated/client"
 
 type ProductWithRelations = PrismaProduct & {
   category: PrismaCategory
@@ -31,9 +31,8 @@ export function transformProduct(product: ProductWithRelations): Product {
     description: product.description || "",
     specs: (product.specs as Record<string, string>) || {},
     stock: product.stock,
-    isNew: product.isNew,
     isFeatured: product.isFeatured,
-    rating: 4.5, // Default rating - could be calculated from reviews in the future
+    rating: 4.5, // default rating
   }
 }
 
@@ -55,3 +54,4 @@ export function transformBrand(brand: BrandWithCount): Brand {
     productCount: brand._count?.products || 0,
   }
 }
+
